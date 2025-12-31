@@ -1,0 +1,164 @@
+local LMG2L = {}
+local Player = game:GetService("Players").LocalPlayer
+local PlayerGui = Player:FindFirstChildOfClass("PlayerGui") or Player:WaitForChild("PlayerGui", 5)
+local TweenService = game:GetService("TweenService")
+
+local execSound = Instance.new("Sound")
+execSound.SoundId = "rbxassetid://96032038084247"
+execSound.PlaybackSpeed = 0.2
+execSound.Volume = 1
+execSound.Parent = game:GetService("SoundService")
+
+LMG2L["ScreenGui_1"] = Instance.new("ScreenGui", PlayerGui)
+LMG2L["ScreenGui_1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling
+LMG2L["ScreenGui_1"]["ResetOnSpawn"] = false
+
+LMG2L["Frame_2"] = Instance.new("Frame", LMG2L["ScreenGui_1"])
+LMG2L["Frame_2"]["BackgroundColor3"] = Color3.fromRGB(150, 0, 0)
+LMG2L["Frame_2"]["BackgroundTransparency"] = 0.6
+LMG2L["Frame_2"]["Size"] = UDim2.new(0, 450, 0, 250)
+LMG2L["Frame_2"]["Position"] = UDim2.new(0.5, -225, 0.5, -125)
+LMG2L["Frame_2"]["BorderSizePixel"] = 0
+LMG2L["Frame_2"]["Active"] = true
+LMG2L["Frame_2"]["ClipsDescendants"] = true -- Memotong objek yang keluar dari frame utama
+
+local CornerMain = Instance.new("UICorner", LMG2L["Frame_2"])
+CornerMain.CornerRadius = UDim.new(0, 10)
+
+local MainStroke = Instance.new("UIStroke", LMG2L["Frame_2"])
+MainStroke.Thickness = 2
+MainStroke.Color = Color3.fromRGB(255, 0, 0)
+MainStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+LMG2L["Header"] = Instance.new("Frame", LMG2L["Frame_2"])
+LMG2L["Header"]["Size"] = UDim2.new(1, 0, 0, 35)
+LMG2L["Header"]["BackgroundColor3"] = Color3.fromRGB(100, 0, 0)
+LMG2L["Header"]["BackgroundTransparency"] = 0.4
+LMG2L["Header"]["BorderSizePixel"] = 0
+
+local CornerHeader = Instance.new("UICorner", LMG2L["Header"])
+CornerHeader.CornerRadius = UDim.new(0, 10)
+
+LMG2L["SpinningLogo"] = Instance.new("ImageLabel", LMG2L["Header"])
+LMG2L["SpinningLogo"]["Size"] = UDim2.new(0, 30, 0, 30)
+LMG2L["SpinningLogo"]["Position"] = UDim2.new(0, 5, 0.5, -15)
+LMG2L["SpinningLogo"]["BackgroundTransparency"] = 1
+LMG2L["SpinningLogo"]["Image"] = "rbxassetid://158118263"
+
+local spinInfo = TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, -1)
+TweenService:Create(LMG2L["SpinningLogo"], spinInfo, {Rotation = 360}):Play()
+
+LMG2L["Title"] = Instance.new("TextLabel", LMG2L["Header"])
+LMG2L["Title"]["Text"] = "CoolSploitKingNow Executor"
+LMG2L["Title"]["Size"] = UDim2.new(1, -70, 1, 0) -- Memberi ruang agar tidak menabrak tombol X
+LMG2L["Title"]["Position"] = UDim2.new(0, 35, 0, 0)
+LMG2L["Title"]["BackgroundTransparency"] = 1
+LMG2L["Title"]["TextColor3"] = Color3.fromRGB(255, 255, 255)
+LMG2L["Title"]["TextXAlignment"] = Enum.TextXAlignment.Center
+LMG2L["Title"]["Font"] = Enum.Font.SourceSansBold
+LMG2L["Title"]["TextSize"] = 16
+LMG2L["Title"]["TextTruncate"] = Enum.TextTruncate.AtEnd -- Memotong teks judul jika kepanjangan (...)
+
+LMG2L["CloseBtn"] = Instance.new("TextButton", LMG2L["Header"])
+LMG2L["CloseBtn"]["Text"] = "X"
+LMG2L["CloseBtn"]["Size"] = UDim2.new(0, 30, 0, 30)
+LMG2L["CloseBtn"]["Position"] = UDim2.new(1, -35, 0, 2)
+LMG2L["CloseBtn"]["BackgroundTransparency"] = 1
+LMG2L["CloseBtn"]["TextColor3"] = Color3.fromRGB(255, 255, 255)
+LMG2L["CloseBtn"]["TextSize"] = 20
+LMG2L["CloseBtn"]["Font"] = Enum.Font.SourceSansBold
+
+LMG2L["TextBox_a"] = Instance.new("TextBox", LMG2L["Frame_2"])
+LMG2L["TextBox_a"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0)
+LMG2L["TextBox_a"]["BackgroundTransparency"] = 0.7
+LMG2L["TextBox_a"]["Size"] = UDim2.new(1, -20, 0, 130)
+LMG2L["TextBox_a"]["Position"] = UDim2.new(0, 10, 0, 45)
+LMG2L["TextBox_a"]["Text"] = ""
+LMG2L["TextBox_a"]["MultiLine"] = true
+LMG2L["TextBox_a"]["ClearTextOnFocus"] = false
+LMG2L["TextBox_a"]["TextColor3"] = Color3.fromRGB(255, 255, 255)
+LMG2L["TextBox_a"]["TextXAlignment"] = Enum.TextXAlignment.Left
+LMG2L["TextBox_a"]["TextYAlignment"] = Enum.TextYAlignment.Top
+LMG2L["TextBox_a"]["Font"] = Enum.Font.Code
+LMG2L["TextBox_a"]["TextSize"] = 14
+LMG2L["TextBox_a"]["PlaceholderText"] = "FUCK YOU ROBLOX"
+LMG2L["TextBox_a"]["ZIndex"] = 2
+
+LMG2L["BGImage"] = Instance.new("ImageLabel", LMG2L["TextBox_a"])
+LMG2L["BGImage"]["Size"] = UDim2.new(1, 0, 1, 0)
+LMG2L["BGImage"]["BackgroundTransparency"] = 1
+LMG2L["BGImage"]["Image"] = "rbxassetid://96032038084247"
+LMG2L["BGImage"]["ImageTransparency"] = 0.5
+LMG2L["BGImage"]["ScaleType"] = Enum.ScaleType.Fit
+LMG2L["BGImage"]["ZIndex"] = 1
+
+local CornerText = Instance.new("UICorner", LMG2L["TextBox_a"])
+CornerText.CornerRadius = UDim.new(0, 6)
+Instance.new("UIStroke", LMG2L["TextBox_a"]).Color = Color3.fromRGB(255, 0, 0)
+
+LMG2L["TextButton_e"] = Instance.new("TextButton", LMG2L["Frame_2"])
+LMG2L["TextButton_e"]["Text"] = "EXE"
+LMG2L["TextButton_e"]["Size"] = UDim2.new(0, 100, 0, 35)
+LMG2L["TextButton_e"]["Position"] = UDim2.new(0, 10, 0, 195)
+LMG2L["TextButton_e"]["BackgroundColor3"] = Color3.fromRGB(200, 0, 0)
+LMG2L["TextButton_e"]["BackgroundTransparency"] = 0.4
+LMG2L["TextButton_e"]["TextColor3"] = Color3.fromRGB(255, 255, 255)
+LMG2L["TextButton_e"]["Font"] = Enum.Font.SourceSansBold
+Instance.new("UICorner", LMG2L["TextButton_e"]).CornerRadius = UDim.new(0, 6)
+Instance.new("UIStroke", LMG2L["TextButton_e"]).Color = Color3.fromRGB(0, 0, 0)
+
+LMG2L["TextButton_d"] = Instance.new("TextButton", LMG2L["Frame_2"])
+LMG2L["TextButton_d"]["Text"] = "CLEAR"
+LMG2L["TextButton_d"]["Size"] = UDim2.new(0, 100, 0, 35)
+LMG2L["TextButton_d"]["Position"] = UDim2.new(0, 120, 0, 195)
+LMG2L["TextButton_d"]["BackgroundColor3"] = Color3.fromRGB(200, 0, 0)
+LMG2L["TextButton_d"]["BackgroundTransparency"] = 0.4
+LMG2L["TextButton_d"]["TextColor3"] = Color3.fromRGB(255, 255, 255)
+LMG2L["TextButton_d"]["Font"] = Enum.Font.SourceSansBold
+Instance.new("UICorner", LMG2L["TextButton_d"]).CornerRadius = UDim.new(0, 6)
+Instance.new("UIStroke", LMG2L["TextButton_d"]).Color = Color3.fromRGB(0, 0, 0)
+
+local OutputLabel = Instance.new("TextLabel", LMG2L["Frame_2"])
+OutputLabel.Size = UDim2.new(0, 200, 0, 20)
+OutputLabel.Position = UDim2.new(0, 230, 0, 202)
+OutputLabel.BackgroundTransparency = 1
+OutputLabel.Text = "[Status: Ready]"
+OutputLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+OutputLabel.TextXAlignment = Enum.TextXAlignment.Left
+OutputLabel.Font = Enum.Font.SourceSansItalic
+OutputLabel.TextSize = 13
+OutputLabel.TextTruncate = Enum.TextTruncate.AtEnd -- Memotong status jika terlalu panjang
+
+LMG2L["CloseBtn"].MouseButton1Click:Connect(function() LMG2L["ScreenGui_1"]:Destroy() end)
+LMG2L["TextButton_d"].MouseButton1Click:Connect(function() LMG2L["TextBox_a"].Text = ""; OutputLabel.Text = "[Status: Cleared]" end)
+
+LMG2L["TextButton_e"].MouseButton1Click:Connect(function()
+    execSound:Play()
+    local scriptText = LMG2L["TextBox_a"].Text
+    if scriptText == "" then OutputLabel.Text = "[Status: No Script!]"; return end
+    local foundRemote = false
+    for _, obj in ipairs(game:GetService("ReplicatedStorage"):GetDescendants()) do
+        if obj:IsA("RemoteEvent") then obj:FireServer(scriptText); foundRemote = true end
+    end
+    OutputLabel.Text = foundRemote and "[Status: Executed]" or "[Status: Remote Not Found]"
+end)
+
+local UIS = game:GetService("UserInputService")
+local dragStart, startPos, dragging
+local frame = LMG2L["Frame_2"]
+
+frame.InputBegan:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+        dragging = true; dragStart = input.Position; startPos = frame.Position
+        input.Changed:Connect(function() if input.UserInputState == Enum.UserInputState.End then dragging = false end end)
+    end
+end)
+
+frame.InputChanged:Connect(function(input)
+    if (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) and dragging then
+        local delta = input.Position - dragStart
+        frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+end)
+
+return LMG2L["ScreenGui_1"]
